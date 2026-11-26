@@ -1,0 +1,1647 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>TIDE FIELD STUDIO — Immersive Spaces &amp; Real-Time Art</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Crect x='6' y='7' width='20' height='3' fill='%23f4f6fb'/%3E%3Crect x='14.5' y='10' width='3' height='15' fill='%23f4f6fb'/%3E%3Ccircle cx='25' cy='24' r='2.5' fill='%23ff3d00'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Tide Field Studio — Visual deck: immersive spaces, real-time art and creative technology."
+    />
+    <link rel="canonical" href="https://tidefieldstudio.com/showrooms/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tidefieldstudio.com/showrooms/" />
+    <meta property="og:title" content="Tide Field Studio — Immersive Spaces &amp; Real-Time Art" />
+    <meta
+      property="og:description"
+      content="We lead with creative vision. We engineer the space. Interactive video pitch deck."
+    />
+    <meta property="og:image" content="https://tidefieldstudio.com/assets/og-showrooms.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="../assets/videos/posters/colapso-monolith.jpg" as="image" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #000000;
+        --ink: #f4f6fb;
+        --ink-85: rgba(244, 246, 251, 0.85);
+        --ink-60: rgba(244, 246, 251, 0.6);
+        --ink-40: rgba(244, 246, 251, 0.4);
+        --line: rgba(244, 246, 251, 0.14);
+        --line-hi: rgba(244, 246, 251, 0.36);
+        --signal: #ff3d00;
+        --ink-70: rgba(244, 246, 251, 0.72);
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        /* Helvetica Neue where the system has it (macOS / iOS); Inter is the web-font fallback elsewhere. */
+        --sans: "Helvetica Neue", "Inter", Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-weight: 400;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+
+      /* Small uppercase label. (Class name kept from the earlier monospace version.) */
+      .mono {
+        font-family: var(--sans);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---------- Persistent Minimal Chrome ---------- */
+      .hud-top {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 40;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.05rem clamp(1.25rem, 3vw, 2.5rem);
+        pointer-events: none;
+      }
+      .hud-top > * { pointer-events: auto; }
+      .hud-top::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 -2.25rem 0;
+        z-index: -1;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0) 100%);
+        pointer-events: none;
+      }
+      .hud-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        text-decoration: none;
+        color: var(--ink);
+        text-shadow: 0 1px 14px rgba(0, 0, 0, 0.85);
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--signal);
+        display: inline-block;
+      }
+      .hud-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .hud-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45em;
+        padding: 0.45rem 0.72rem;
+        border: 1px solid rgba(244, 246, 251, 0.22);
+        background: rgba(0, 0, 0, 0.52);
+        color: var(--ink-85);
+        font-family: var(--sans);
+        font-weight: 500;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        backdrop-filter: blur(12px);
+        transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+      }
+      .hud-btn:hover,
+      .hud-btn:focus-visible {
+        border-color: var(--ink);
+        background: rgba(244, 246, 251, 0.16);
+        color: #fff;
+      }
+      .hud-btn--white {
+        background: var(--ink);
+        color: #000;
+        border-color: var(--ink);
+        font-weight: 500;
+      }
+      .hud-btn--white:hover,
+      .hud-btn--white:focus-visible {
+        background: #fff;
+        color: #000;
+      }
+
+      /* ---------- Bottom Deck Controls ---------- */
+      .hud-bottom {
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 40;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem clamp(1.25rem, 3vw, 2.5rem) 1.05rem;
+        pointer-events: none;
+      }
+      .hud-bottom > * { pointer-events: auto; }
+      .deck-progress {
+        position: fixed;
+        inset: auto 0 0 0;
+        height: 2px;
+        z-index: 45;
+        background: rgba(244, 246, 251, 0.1);
+      }
+      .deck-progress__fill {
+        height: 100%;
+        width: 7.14%;
+        background: var(--ink);
+        transition: width 420ms var(--ease);
+      }
+      .deck-counter {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        color: var(--ink-60);
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
+      }
+      .deck-counter strong {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .deck-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .nav-arrow {
+        appearance: none;
+        width: 2.5rem;
+        height: 2.5rem;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(244, 246, 251, 0.24);
+        background: rgba(0, 0, 0, 0.56);
+        color: var(--ink);
+        font-size: 14px;
+        cursor: pointer;
+        backdrop-filter: blur(12px);
+        transition: border-color 160ms ease, background 160ms ease;
+      }
+      .nav-arrow:hover:not(:disabled),
+      .nav-arrow:focus-visible:not(:disabled) {
+        border-color: var(--ink);
+        background: rgba(244, 246, 251, 0.16);
+      }
+      .nav-arrow:disabled {
+        opacity: 0.25;
+        cursor: default;
+      }
+
+      /* ---------- Slide Deck Stage ---------- */
+      .deck {
+        position: relative;
+        width: 100vw;
+        height: 100dvh;
+        overflow: hidden;
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 4.75rem clamp(1.4rem, 4.5vw, 4rem) 4.85rem;
+        transition: opacity 480ms var(--ease), visibility 480ms;
+      }
+      .slide.is-active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        z-index: 2;
+      }
+
+      /* Full-bleed background media */
+      .slide__bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        background: #000;
+      }
+      .slide__bg img,
+      .slide__bg video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .slide__bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.45) 0%,
+          rgba(0, 0, 0, 0.08) 32%,
+          rgba(0, 0, 0, 0.24) 62%,
+          rgba(0, 0, 0, 0.88) 100%
+        );
+      }
+      .slide--dark-veil .slide__bg::after {
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.62) 0%,
+          rgba(0, 0, 0, 0.45) 45%,
+          rgba(0, 0, 0, 0.92) 100%
+        );
+      }
+      .slide--bright-footage .slide__bg::after {
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.52) 0%,
+          rgba(0, 0, 0, 0.06) 28%,
+          rgba(0, 0, 0, 0.28) 58%,
+          rgba(0, 0, 0, 0.92) 100%
+        );
+      }
+      .slide--deep-veil .slide__bg::after {
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.8) 0%,
+          rgba(0, 0, 0, 0.76) 55%,
+          rgba(0, 0, 0, 0.95) 100%
+        );
+      }
+      .slide__content {
+        position: relative;
+        z-index: 2;
+        width: min(1320px, 100%);
+        margin: 0 auto;
+      }
+      .slide--center {
+        justify-content: center;
+      }
+
+      /* ---------- Giant Visual-First Typography ---------- */
+      .display {
+        margin: 0;
+        font-size: clamp(2.6rem, 6.8vw, 6.2rem);
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 0.96;
+        text-wrap: balance;
+      }
+      h1.display { letter-spacing: -0.012em; }
+      .headline {
+        margin: 0;
+        font-size: clamp(2rem, 4.4vw, 3.9rem);
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 1.04;
+        text-wrap: balance;
+      }
+      .subline {
+        margin: 0.9rem 0 0;
+        max-width: 40rem;
+        font-size: clamp(1rem, 1.55vw, 1.32rem);
+        font-weight: 400;
+        line-height: 1.48;
+        color: var(--ink-85);
+        text-wrap: balance;
+        text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6);
+      }
+      .kicker {
+        margin: 0 0 0.85rem;
+        color: var(--ink-70);
+        text-shadow: 0 1px 12px rgba(0, 0, 0, 0.75);
+      }
+
+      /* ---------- Action Pills ---------- */
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.7rem;
+        margin-top: 1.6rem;
+      }
+      .pill {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6em;
+        min-height: 2.9rem;
+        padding: 0.72rem 1.25rem;
+        border: 1px solid rgba(244, 246, 251, 0.34);
+        background: rgba(0, 0, 0, 0.56);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-weight: 500;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: pointer;
+        backdrop-filter: blur(12px);
+        transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
+      }
+      .pill:hover,
+      .pill:focus-visible {
+        border-color: #fff;
+        background: rgba(244, 246, 251, 0.16);
+      }
+      .pill--white {
+        background: var(--ink);
+        color: #000;
+        border-color: var(--ink);
+        font-weight: 500;
+      }
+      .pill--white:hover,
+      .pill--white:focus-visible {
+        background: #fff;
+        color: #000;
+      }
+
+      /* ---------- Gallery-Grade Monochrome SVG Brand Logo Wall ---------- */
+      .logo-wall {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        margin-top: 2rem;
+        border: 1px solid var(--line);
+        background: var(--line);
+      }
+      .logo-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: clamp(86px, 13.5vh, 132px);
+        padding: 1.2rem 1.5rem;
+        background: #06080d;
+        color: rgba(244, 246, 251, 0.88);
+        transition: background 200ms ease, color 200ms ease;
+      }
+      .logo-cell:hover {
+        background: #0e121c;
+        color: #ffffff;
+      }
+      .brand-svg {
+        display: block;
+        height: clamp(24px, 3vw, 34px);
+        width: auto;
+        max-width: 100%;
+      }
+      /* Official vector logos, single colour. --k tunes the optical size per logo. */
+      .brand-logo {
+        display: block;
+        height: calc(clamp(19px, 2.2vw, 27px) * var(--k, 1));
+        width: auto;
+        max-width: 100%;
+      }
+      /* Plain name, used only while an official logo file is still missing. */
+      .brand-name {
+        font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+        font-weight: 500;
+        letter-spacing: -0.005em;
+        line-height: 1.2;
+        text-align: center;
+      }
+      .logo-footnote {
+        margin: 1.15rem 0 0;
+        color: var(--ink-60);
+      }
+
+      /* ---------- Case Caption Bar (Bottom Overlay) ---------- */
+      .case-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1.25rem 2rem;
+      }
+      .case-bar__title {
+        margin: 0.35rem 0 0;
+        font-size: clamp(1.75rem, 3.6vw, 3.2rem);
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .case-bar__line {
+        margin: 0.55rem 0 0;
+        font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+        color: var(--ink-85);
+        text-shadow: 0 1px 18px rgba(0, 0, 0, 0.6);
+      }
+      .case-bar__controls {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        flex-wrap: wrap;
+      }
+
+      /* ---------- Full-Bleed Split Layouts ---------- */
+      .split-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px;
+        background: #000;
+      }
+      .split-bg--venice {
+        grid-template-columns: 1.18fr 0.82fr;
+      }
+      .split-bg__pane {
+        position: relative;
+        min-height: 0;
+        overflow: hidden;
+        background: #05070c;
+      }
+      .split-bg__pane img,
+      .split-bg__pane video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .split-bg__stack {
+        display: grid;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 2px;
+        height: 100%;
+        min-height: 0;
+      }
+      .split-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.44) 0%,
+          rgba(0, 0, 0, 0.04) 26%,
+          rgba(0, 0, 0, 0.22) 60%,
+          rgba(0, 0, 0, 0.93) 100%
+        );
+      }
+      .pane-tag {
+        position: absolute;
+        top: 4.5rem;
+        left: clamp(1.25rem, 3vw, 2.5rem);
+        z-index: 2;
+        padding: 0.42rem 0.62rem;
+        background: rgba(0, 0, 0, 0.74);
+        color: var(--ink-85);
+        font-family: var(--sans);
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      /* ---------- Quad Visual Wall ---------- */
+      .quad-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 2px;
+        background: #000;
+      }
+      .quad-tile {
+        position: relative;
+        overflow: hidden;
+        background: #04060a;
+      }
+      .quad-tile img,
+      .quad-tile video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.84) contrast(1.06);
+      }
+      .quad-tile::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 36%, rgba(0, 0, 0, 0.88) 100%);
+      }
+      .quad-tile__label {
+        position: absolute;
+        left: clamp(1.25rem, 3vw, 2.5rem);
+        right: 1.4rem;
+        bottom: 1.25rem;
+        z-index: 2;
+      }
+      .quad-tile:nth-child(n+3) .quad-tile__label {
+        bottom: 3.75rem;
+      }
+      .quad-tile__title {
+        margin: 0;
+        font-size: clamp(1.05rem, 1.6vw, 1.45rem);
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        text-shadow: 0 1px 16px rgba(0, 0, 0, 0.7);
+      }
+      .quad-tile__sub {
+        margin: 0.22rem 0 0;
+        font-family: var(--sans);
+        font-weight: 500;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-70);
+      }
+      .quad-tile__stat {
+        margin: 0.45rem 0 0;
+        font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+        font-weight: 500;
+        letter-spacing: -0.005em;
+        color: var(--ink);
+      }
+
+      /* ---------- 3-Column Capabilities Slide ---------- */
+      .pillars {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem clamp(1.5rem, 3.2vw, 3.25rem);
+        margin-top: 2.75rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--line-hi);
+      }
+      .pillar__title {
+        margin: 0 0 0.6rem;
+        font-size: clamp(1.3rem, 2.1vw, 1.9rem);
+        font-weight: 300;
+        letter-spacing: -0.03em;
+        line-height: 1.08;
+      }
+      .pillar__line {
+        margin: 0;
+        max-width: 23rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--ink-85);
+      }
+      .pillar__tech {
+        margin: 1.1rem 0 0;
+        line-height: 1.75;
+        color: var(--ink-70);
+      }
+
+      /* ---------- Digital Twin Steps Strip ---------- */
+      .steps-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem clamp(1.25rem, 2.4vw, 2.5rem);
+        margin-top: 1.5rem;
+        padding-top: 0.95rem;
+        border-top: 1px solid var(--line-hi);
+      }
+      .step-item span {
+        display: block;
+        color: var(--ink-60);
+        font-size: 10px;
+      }
+      .step-item strong {
+        display: block;
+        margin-top: 0.3rem;
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--ink);
+      }
+      /* Darker lower half on this slide so the headline and steps stay readable over the screenshots. */
+      .slide--twin .split-bg::after {
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.5) 0%,
+          rgba(0, 0, 0, 0.12) 20%,
+          rgba(0, 0, 0, 0.5) 46%,
+          rgba(0, 0, 0, 0.93) 66%,
+          #000 100%
+        );
+      }
+
+      /* ---------- Team Slide ---------- */
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem clamp(1.5rem, 3.2vw, 3.25rem);
+        margin-top: 2.5rem;
+        padding-top: 1.35rem;
+        border-top: 1px solid var(--line-hi);
+      }
+      .team-card__role {
+        margin: 0;
+        color: var(--ink-60);
+        font-size: 10px;
+      }
+      .team-card__name {
+        margin: 0.6rem 0 0.45rem;
+        font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+        font-weight: 300;
+        letter-spacing: -0.025em;
+      }
+      .team-card__bio {
+        margin: 0;
+        max-width: 23rem;
+        font-size: 0.96rem;
+        line-height: 1.5;
+        color: var(--ink-85);
+      }
+      .footprint-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem clamp(1.25rem, 2.4vw, 2.5rem);
+        margin-top: 2.75rem;
+        padding-top: 0.95rem;
+        border-top: 1px solid var(--line);
+      }
+      .footprint-cell span {
+        display: block;
+        color: var(--ink-60);
+        font-size: 10px;
+      }
+      .footprint-cell strong {
+        display: block;
+        margin-top: 0.3rem;
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: var(--ink-85);
+      }
+
+      /* ---------- Cinema Slide (Showreel) ---------- */
+      .reel-stage {
+        position: relative;
+        width: 100%;
+        height: min(68dvh, 660px);
+        border: 1px solid rgba(244, 246, 251, 0.16);
+        background: #000;
+        overflow: hidden;
+      }
+      .reel-stage video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* ---------- Bosque Inset Calibration Badge ---------- */
+      .inset-thumb {
+        position: absolute;
+        right: clamp(1.4rem, 4.5vw, 4rem);
+        top: 5.2rem;
+        z-index: 3;
+        width: min(290px, 32vw);
+        aspect-ratio: 4 / 3;
+        border: 1px solid rgba(244, 246, 251, 0.28);
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.65);
+      }
+      .inset-thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .inset-thumb span {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 0.45rem 0.6rem;
+        background: rgba(0, 0, 0, 0.78);
+        font-family: var(--sans);
+        font-weight: 500;
+        font-size: 9.5px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-85);
+      }
+
+      /* ---------- Overview Grid Dialog (<dialog closedby="any">) ---------- */
+      dialog.overview-dialog {
+        width: min(1180px, calc(100vw - 2rem));
+        max-width: none;
+        max-height: calc(100dvh - 2rem);
+        padding: 1.5rem;
+        border: 1px solid var(--line-hi);
+        background: rgba(5, 7, 11, 0.96);
+        color: var(--ink);
+        overflow: auto;
+      }
+      dialog.overview-dialog:modal { overscroll-behavior: contain; }
+      dialog.overview-dialog::backdrop {
+        background: rgba(0, 0, 0, 0.88);
+        backdrop-filter: blur(16px);
+        overflow: hidden;
+        overscroll-behavior: contain;
+      }
+      .overview-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.25rem;
+      }
+      .overview-head h1 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 400;
+      }
+      .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+      .overview-card {
+        appearance: none;
+        padding: 0.9rem;
+        border: 1px solid var(--line);
+        background: #0b0e14;
+        color: var(--ink);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 160ms ease, background 160ms ease;
+      }
+      .overview-card:hover,
+      .overview-card:focus-visible,
+      .overview-card.is-current {
+        border-color: var(--ink);
+        background: #141923;
+      }
+      .overview-card span {
+        display: block;
+        color: var(--ink-40);
+        font-size: 10px;
+      }
+      .overview-card strong {
+        display: block;
+        margin-top: 0.4rem;
+        font-size: 0.88rem;
+        font-weight: 400;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 960px) {
+        .logo-wall {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .pillars,
+        .team-grid {
+          grid-template-columns: 1fr;
+          row-gap: 1.1rem;
+        }
+        .pillar + .pillar,
+        .team-card + .team-card {
+          padding-top: 1.1rem;
+          border-top: 1px solid var(--line);
+        }
+        .pillar__line,
+        .team-card__bio { max-width: 36rem; }
+        .steps-strip,
+        .footprint-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .overview-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .split-bg,
+        .split-bg--venice {
+          grid-template-columns: 1fr;
+          grid-template-rows: repeat(2, minmax(0, 1fr));
+        }
+        .inset-thumb { display: none; }
+      }
+      @media (max-width: 640px) {
+        .slide {
+          padding: 4.25rem 1.15rem 4.6rem;
+          overflow-y: auto;
+        }
+        /* Centre when there is room, start at the top (and scroll) when there is not. */
+        .slide--center { justify-content: flex-start; }
+        .slide--center > .slide__content { margin: auto; }
+        #slide-label { display: none; }
+        .kicker { margin-bottom: 0.6rem; }
+        .headline { font-size: 1.9rem; }
+        .reel-stage {
+          height: auto;
+          aspect-ratio: 16 / 9;
+        }
+        /* Stacked media: darker lower half so the case text stays readable. */
+        .split-bg::after {
+          background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.44) 0%,
+            rgba(0, 0, 0, 0.04) 22%,
+            rgba(0, 0, 0, 0.32) 46%,
+            rgba(0, 0, 0, 0.86) 70%,
+            rgba(0, 0, 0, 0.95) 100%
+          );
+        }
+        .logo-wall {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          margin-top: 1.25rem;
+        }
+        .logo-cell {
+          min-height: 64px;
+          padding: 0.75rem 0.9rem;
+        }
+        .brand-svg { height: 22px; }
+        .brand-logo { height: calc(17px * var(--k, 1)); }
+        .brand-name { font-size: 0.86rem; }
+        .hud-btn--hide-sm { display: none; }
+        .pane-tag { display: none; }
+        .quad-bg {
+          grid-template-columns: 1fr;
+          grid-template-rows: repeat(4, minmax(0, 1fr));
+        }
+        .quad-tile__label,
+        .quad-tile:nth-child(n+3) .quad-tile__label { bottom: 0.85rem; }
+        .quad-tile:last-child .quad-tile__label { bottom: 3.9rem; }
+        .quad-tile__title { font-size: 1.02rem; }
+        .quad-tile__sub {
+          font-size: 9px;
+          letter-spacing: 0.1em;
+        }
+        .quad-tile__stat {
+          margin-top: 0.25rem;
+          font-size: 0.9rem;
+        }
+        .pillars {
+          margin-top: 1.5rem;
+          padding-top: 1.1rem;
+        }
+        .pillar__tech { margin-top: 0.55rem; }
+        .team-grid {
+          margin-top: 1rem;
+          padding-top: 0.9rem;
+          row-gap: 0.7rem;
+        }
+        .team-card + .team-card { padding-top: 0.7rem; }
+        .team-card__name {
+          margin: 0.35rem 0 0.25rem;
+          font-size: 1.15rem;
+        }
+        .team-card__bio {
+          font-size: 0.88rem;
+          line-height: 1.42;
+        }
+        .footprint-strip {
+          margin-top: 1rem;
+          gap: 0.7rem 1rem;
+        }
+        .footprint-cell strong { font-size: 0.84rem; }
+        .steps-strip {
+          margin-top: 1.1rem;
+          gap: 0.9rem 1rem;
+        }
+        .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        /* Digital-twin slide: one image on top, text on black below. */
+        .slide--twin .split-bg { grid-template-rows: minmax(0, 1fr); }
+        .slide--twin .split-bg > .split-bg__pane + .split-bg__pane { display: none; }
+        .slide--twin .split-bg::after {
+          background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.5) 0%,
+            rgba(0, 0, 0, 0.15) 16%,
+            rgba(0, 0, 0, 0.9) 44%,
+            #000 62%
+          );
+        }
+      }
+
+      /* ---------- True Landscape Pitch Deck Print / PDF ---------- */
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+      @media print {
+        html, body {
+          overflow: visible !important;
+          height: auto !important;
+          background: #000 !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        .hud-top, .hud-bottom, .deck-progress, dialog { display: none !important; }
+        .deck {
+          height: auto !important;
+          overflow: visible !important;
+        }
+        .slide {
+          position: relative !important;
+          opacity: 1 !important;
+          visibility: visible !important;
+          page-break-after: always;
+          break-after: page;
+          height: 100vh !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hud-top">
+      <a class="hud-brand mono" href="../">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Tide Field Studio</span>
+      </a>
+      <div class="hud-actions">
+        <button class="hud-btn" type="button" id="overview-btn">Slides</button>
+        <button class="hud-btn hud-btn--hide-sm" type="button" id="fullscreen-btn">Fullscreen</button>
+        <button class="hud-btn hud-btn--hide-sm" type="button" id="print-btn">PDF</button>
+        <a class="hud-btn hud-btn--white" href="mailto:info@tidefieldstudio.com?subject=Immersive%20Project%20Inquiry">Contact ↗</a>
+      </div>
+    </header>
+
+    <main class="deck" id="deck" aria-live="polite">
+      <!-- 01 · COVER -->
+      <section class="slide is-active" data-title="Cover">
+        <div class="slide__bg">
+          <video data-slide-video muted loop playsinline preload="auto" poster="../assets/videos/posters/colapso-monolith.jpg">
+            <source src="../assets/videos/comp/colapso-hero-loop.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="slide__content">
+          <p class="kicker mono">Real-Time Art · Creative Technology · Immersive Spaces</p>
+          <h1 class="display">TIDE FIELD<br />STUDIO</h1>
+          <p class="subline">Immersive spaces built with real-time art and creative technology.</p>
+          <div class="cta-row">
+            <button class="pill pill--white" type="button" data-goto="3">▶ Watch Showreel</button>
+            <button class="pill" type="button" data-next>Start Deck →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · MANIFESTO -->
+      <section class="slide slide--center slide--dark-veil" data-title="Thesis">
+        <div class="slide__bg">
+          <img src="../assets/portfolio/bm-venezia.webp" style="object-position:50% 82%;" alt="Monolithic architectural installation inside a Renaissance basilica" fetchpriority="high" />
+        </div>
+        <div class="slide__content">
+          <p class="kicker mono">Positioning</p>
+          <h2 class="display">We lead with creative vision.<br />We engineer the space.</h2>
+          <p class="subline">
+            Turning complex technology into physical presence—real-time visuals, light, sound and interaction.
+          </p>
+        </div>
+      </section>
+
+      <!-- 03 · SELECTED BRANDS & CLIENTS (MONOCHROME SVG LOGO WALL) -->
+      <section class="slide slide--center" data-title="Selected Brands">
+        <div class="slide__content">
+          <p class="kicker mono">Global Track Record</p>
+          <h2 class="headline">Trusted by global tech, retail &amp; cultural leaders.</h2>
+
+          <div class="logo-wall" aria-label="Selected client and partner brands">
+            <!-- Meta -->
+            <div class="logo-cell">
+              <svg class="brand-logo" role="img" aria-label="Meta" viewBox="0 0 512 104" fill="currentColor" style="--k:1.0"><path d="M16.775 68.029c0 5.93 1.302 10.483 3.003 13.237c2.23 3.608 5.557 5.137 8.95 5.137c4.374 0 8.376-1.086 16.088-11.753c6.179-8.55 13.46-20.55 18.358-28.073l8.295-12.746c5.763-8.852 12.433-18.692 20.08-25.362C97.794 3.024 104.529 0 111.307 0c11.38 0 22.22 6.594 30.515 18.962c9.079 13.546 13.486 30.607 13.486 48.214c0 10.467-2.063 18.157-5.574 24.233c-3.392 5.876-10.002 11.747-21.123 11.747V86.403c9.522 0 11.898-8.75 11.898-18.763c0-14.269-3.327-30.104-10.656-41.419c-5.2-8.026-11.94-12.93-19.356-12.93c-8.02 0-14.474 6.05-21.728 16.835c-3.856 5.73-7.815 12.713-12.26 20.593l-4.893 8.669c-9.83 17.428-12.32 21.398-17.234 27.949c-8.614 11.471-15.97 15.82-25.654 15.82c-11.488 0-18.752-4.975-23.25-12.471C1.803 84.577 0 76.562 0 67.43z"/><path d="M13.227 20.145C20.917 8.29 32.017 0 44.746 0C52.118 0 59.447 2.182 67.1 8.43c8.371 6.833 17.294 18.083 28.425 36.624l3.99 6.654c9.636 16.051 15.118 24.309 18.326 28.203c4.126 5.001 7.016 6.492 10.77 6.492c9.521 0 11.897-8.75 11.897-18.763l14.799-.464c0 10.467-2.063 18.157-5.574 24.233c-3.392 5.876-10.002 11.747-21.123 11.747c-6.913 0-13.037-1.501-19.81-7.89c-5.206-4.904-11.293-13.616-15.976-21.447L78.896 50.552c-6.99-11.677-13.4-20.383-17.11-24.326c-3.992-4.24-9.122-9.36-17.31-9.36c-6.627 0-12.255 4.651-16.964 11.764z"/><path d="M44.476 16.867c-6.627 0-12.255 4.65-16.964 11.763c-6.66 10.05-10.737 25.022-10.737 39.399c0 5.93 1.302 10.483 3.003 13.237l-14.302 9.42C1.804 84.577 0 76.562 0 67.43c0-16.608 4.558-33.918 13.227-47.285C20.917 8.29 32.017 0 44.746 0z"/><path d="M187.917 3.262h19.405l32.994 59.69l33-59.69h18.983v98.08h-15.83v-75.17l-28.938 52.054H232.68l-28.932-52.054v75.17h-15.83zM341.9 39.832c-11.352 0-18.19 8.543-19.826 19.124h38.53c-.794-10.9-7.081-19.125-18.704-19.125m-35.52 25.151c0-22.262 14.387-38.465 35.796-38.465c21.058 0 33.63 15.997 33.63 39.653v4.348h-53.732c1.906 11.509 9.543 19.265 21.857 19.265c9.824 0 15.965-2.998 21.787-8.48l8.41 10.3c-7.924 7.285-18.002 11.487-30.759 11.487c-23.175 0-36.99-16.899-36.99-38.108m88.622-23.748H380.43V28.273h14.572V6.837h15.273v21.436h22.138v12.962h-22.138V74.09c0 11.217 3.586 15.203 12.4 15.203c4.024 0 6.33-.346 9.738-.913v12.822c-4.245 1.199-8.296 1.75-12.681 1.75c-16.489 0-24.73-9.009-24.73-27.042zM496.725 53.84c-3.067-7.745-9.91-13.448-19.967-13.448c-13.07 0-21.435 9.273-21.435 24.38c0 14.727 7.701 24.449 20.809 24.449c10.305 0 17.66-5.995 20.593-13.454zm15.274 47.5h-14.993V91.112c-4.19 6.022-11.817 11.98-24.169 11.98c-19.864 0-33.14-16.63-33.14-38.32c0-21.895 13.595-38.254 33.983-38.254c10.078 0 17.985 4.03 23.326 11.142v-9.387H512z"/></svg>
+            </div>
+
+            <!-- Google -->
+            <div class="logo-cell">
+              <svg class="brand-logo" role="img" aria-label="Google" viewBox="0 0 512 168" fill="currentColor" style="--k:1.3"><path d="m496.052 102.672l14.204 9.469c-4.61 6.79-15.636 18.44-34.699 18.44c-23.672 0-41.301-18.315-41.301-41.614c0-24.793 17.816-41.613 39.308-41.613c21.616 0 32.206 17.193 35.633 26.475l1.869 4.735l-55.692 23.049c4.236 8.348 10.84 12.584 20.183 12.584c9.345 0 15.823-4.61 20.495-11.525M452.384 87.66l37.19-15.45c-2.056-5.17-8.16-8.845-15.45-8.845c-9.281 0-22.176 8.223-21.74 24.295"/><path d="M407.407 4.931h17.94v121.85h-17.94z"/><path d="M379.125 50.593h17.318V124.6c0 30.711-18.128 43.357-39.558 43.357c-20.183 0-32.33-13.58-36.878-24.606l15.885-6.604c2.865 6.79 9.78 14.827 20.993 14.827c13.767 0 22.24-8.535 22.24-24.482v-5.98h-.623c-4.112 4.983-11.961 9.468-21.928 9.468c-20.807 0-39.87-18.128-39.87-41.488c0-23.486 19.063-41.8 39.87-41.8c9.905 0 17.816 4.423 21.928 9.282h.623zm1.245 38.499c0-14.702-9.78-25.417-22.239-25.417c-12.584 0-23.174 10.715-23.174 25.417c0 14.514 10.59 25.042 23.174 25.042c12.46.063 22.24-10.528 22.24-25.042"/><path d="M218.216 88.78c0 23.984-18.688 41.613-41.613 41.613c-22.924 0-41.613-17.691-41.613-41.613c0-24.108 18.689-41.675 41.613-41.675c22.925 0 41.613 17.567 41.613 41.675m-18.19 0c0-14.95-10.84-25.23-23.423-25.23S153.18 73.83 153.18 88.78c0 14.826 10.84 25.23 23.423 25.23c12.584 0 23.423-10.404 23.423-25.23"/><path d="M309.105 88.967c0 23.984-18.689 41.613-41.613 41.613c-22.925 0-41.613-17.63-41.613-41.613c0-24.108 18.688-41.613 41.613-41.613c22.924 0 41.613 17.443 41.613 41.613m-18.253 0c0-14.95-10.839-25.23-23.423-25.23s-23.423 10.28-23.423 25.23c0 14.826 10.84 25.23 23.423 25.23c12.646 0 23.423-10.466 23.423-25.23"/><path d="M66.59 112.328c-26.102 0-46.534-21.056-46.534-47.158c0-26.101 20.432-47.157 46.534-47.157c14.079 0 24.357 5.544 31.957 12.646l12.522-12.521C100.479 7.984 86.338.258 66.59.258C30.833.259.744 29.414.744 65.17s30.089 64.912 65.846 64.912c19.312 0 33.889-6.354 45.289-18.19c11.711-11.712 15.324-28.158 15.324-41.489c0-4.174-.498-8.472-1.059-11.649H66.59v17.318h42.423c-1.246 10.84-4.672 18.253-9.718 23.298c-6.105 6.168-15.76 12.958-32.705 12.958"/></svg>
+            </div>
+
+            <!-- Microsoft -->
+            <div class="logo-cell">
+              <svg class="brand-logo" role="img" aria-label="Microsoft" viewBox="0 0 512 110" fill="currentColor" style="--k:1.05"><path d="M512 49.449v-9.005h-11.182V26.446l-.376.115l-10.503 3.214l-.206.063v10.606h-16.577v-5.908c0-2.751.615-4.857 1.828-6.26c1.204-1.388 2.926-2.093 5.122-2.093c1.58 0 3.214.372 4.86 1.105l.412.184V17.99l-.194-.07c-1.535-.553-3.623-.83-6.21-.83c-3.262 0-6.225.709-8.81 2.116s-4.62 3.419-6.045 5.976c-1.42 2.554-2.14 5.503-2.14 8.767v6.496h-7.786v9.005h7.786v37.933h11.177V49.449h16.577v24.106c0 9.928 4.682 14.96 13.918 14.96a22.8 22.8 0 0 0 4.746-.528c1.66-.357 2.79-.714 3.456-1.095l.147-.087v-9.088l-.454.301c-.607.405-1.362.735-2.248.98c-.89.25-1.633.376-2.208.376c-2.164 0-3.764-.583-4.758-1.734c-1.004-1.16-1.514-3.191-1.514-6.031v-22.16zm-82.768 29.926c-4.057 0-7.255-1.346-9.51-3.995c-2.267-2.664-3.417-6.46-3.417-11.285c0-4.977 1.15-8.872 3.419-11.583c2.255-2.692 5.423-4.059 9.417-4.059c3.875 0 6.96 1.305 9.17 3.882c2.221 2.589 3.348 6.453 3.348 11.488c0 5.097-1.06 9.013-3.15 11.632c-2.075 2.6-5.196 3.92-9.277 3.92m.498-40.062c-7.74 0-13.888 2.268-18.27 6.741c-4.381 4.474-6.602 10.664-6.602 18.402c0 7.349 2.168 13.26 6.444 17.567s10.096 6.49 17.295 6.49c7.503 0 13.528-2.299 17.91-6.834c4.38-4.53 6.6-10.662 6.6-18.22c0-7.463-2.083-13.418-6.192-17.696c-4.112-4.28-9.895-6.45-17.185-6.45m-42.894 0c-5.265 0-9.62 1.347-12.947 4.002c-3.346 2.671-5.044 6.175-5.044 10.414c0 2.203.366 4.16 1.088 5.82c.725 1.666 1.848 3.132 3.34 4.363c1.48 1.221 3.765 2.5 6.794 3.8c2.545 1.048 4.444 1.935 5.65 2.633c1.179.685 2.016 1.373 2.488 2.043c.459.655.692 1.553.692 2.66c0 3.154-2.361 4.688-7.22 4.688c-1.803 0-3.859-.376-6.111-1.118a23 23 0 0 1-6.257-3.173l-.464-.332v10.76l.17.08c1.582.73 3.576 1.345 5.926 1.83c2.346.484 4.476.731 6.328.731c5.713 0 10.314-1.353 13.67-4.024c3.38-2.69 5.092-6.275 5.092-10.662c0-3.163-.922-5.877-2.74-8.065c-1.803-2.17-4.935-4.163-9.303-5.924c-3.48-1.397-5.71-2.556-6.629-3.446c-.887-.86-1.337-2.076-1.337-3.615c0-1.366.556-2.459 1.697-3.345c1.15-.89 2.75-1.343 4.756-1.343c1.863 0 3.768.294 5.663.87c1.894.577 3.556 1.35 4.945 2.294l.456.312V41.358l-.175-.075c-1.28-.55-2.97-1.02-5.02-1.4c-2.044-.378-3.897-.57-5.508-.57m-47.13 40.062c-4.056 0-7.255-1.346-9.509-3.995c-2.268-2.664-3.415-6.46-3.415-11.285c0-4.977 1.148-8.872 3.418-11.583c2.253-2.692 5.42-4.059 9.416-4.059c3.875 0 6.96 1.305 9.17 3.882c2.221 2.589 3.348 6.453 3.348 11.488c0 5.097-1.06 9.013-3.15 11.632c-2.076 2.6-5.196 3.92-9.278 3.92m.499-40.062c-7.742 0-13.89 2.268-18.27 6.741c-4.38 4.474-6.603 10.664-6.603 18.402c0 7.352 2.17 13.26 6.445 17.567s10.095 6.49 17.296 6.49c7.5 0 13.528-2.299 17.91-6.834c4.379-4.53 6.6-10.662 6.6-18.22c0-7.463-2.084-13.418-6.194-17.696c-4.113-4.28-9.895-6.45-17.184-6.45m-41.84 9.26v-8.129h-11.041v46.937h11.04V63.37c0-4.083.926-7.437 2.753-9.97c1.803-2.503 4.207-3.772 7.14-3.772c.995 0 2.111.164 3.32.489c1.197.322 2.064.672 2.575 1.04l.464.337v-11.13l-.18-.077c-1.027-.437-2.482-.657-4.322-.657c-2.775 0-5.258.891-7.384 2.646c-1.867 1.543-3.217 3.659-4.248 6.297zm-30.813-9.26c-5.065 0-9.584 1.087-13.427 3.228c-3.85 2.145-6.829 5.21-8.855 9.105c-2.017 3.887-3.041 8.427-3.041 13.49c0 4.434.993 8.504 2.955 12.09c1.964 3.593 4.744 6.404 8.262 8.354c3.514 1.947 7.575 2.934 12.07 2.934c5.247 0 9.727-1.049 13.32-3.117l.144-.084V75.198l-.463.339a20.8 20.8 0 0 1-5.402 2.812c-1.952.681-3.73 1.025-5.29 1.025c-4.333 0-7.81-1.355-10.335-4.027c-2.53-2.677-3.813-6.434-3.813-11.163c0-4.758 1.338-8.612 3.974-11.457c2.629-2.835 6.113-4.273 10.356-4.273c3.629 0 7.165 1.229 10.51 3.656l.463.336V41.788l-.149-.084c-1.26-.705-2.976-1.287-5.108-1.728c-2.122-.44-4.198-.663-6.171-.663m-32.927 1.131h-11.042v46.937h11.042zm-5.408-19.995c-1.817 0-3.402.619-4.704 1.844c-1.308 1.23-1.972 2.778-1.972 4.604c0 1.798.656 3.317 1.95 4.514c1.287 1.193 2.877 1.798 4.726 1.798c1.848 0 3.444-.605 4.746-1.796c1.31-1.199 1.975-2.718 1.975-4.516c0-1.762-.647-3.295-1.921-4.554c-1.273-1.257-2.889-1.894-4.8-1.894m-27.548 16.533V87.38h11.268V21.886h-15.595l-19.823 48.647l-19.236-48.647h-16.23v65.495h10.589V36.977h.364l20.313 50.404h7.99l19.996-50.4z"/><path d="M51.939 51.939H0V0h51.939z"/><path d="M109.287 51.939H57.348V0h51.939z"/><path d="M51.938 109.307H0V57.368h51.938z"/><path d="M109.287 109.307H57.348V57.368h51.939z"/></svg>
+            </div>
+
+            <!-- Reddit -->
+            <div class="logo-cell">
+              <svg class="brand-svg" role="img" aria-label="Reddit" viewBox="0 0 124 34" fill="none">
+                <defs>
+                  <mask id="snoo-mask-deck">
+                    <rect width="34" height="34" fill="white" />
+                    <circle cx="12.5" cy="19" r="1.7" fill="black" />
+                    <circle cx="19.5" cy="19" r="1.7" fill="black" />
+                    <path d="M12.2 22.8 Q16 25.2 19.8 22.8" stroke="black" stroke-width="1.6" stroke-linecap="round" fill="none" />
+                  </mask>
+                </defs>
+                <g mask="url(#snoo-mask-deck)">
+                  <path d="M16 12.6 L18.3 6.8 L23.2 7.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="25.2" cy="8.2" r="2.3" fill="currentColor" />
+                  <circle cx="7.4" cy="17.2" r="2.8" fill="currentColor" />
+                  <circle cx="24.6" cy="17.2" r="2.8" fill="currentColor" />
+                  <ellipse cx="16" cy="20" rx="10" ry="7.4" fill="currentColor" />
+                </g>
+                <text x="34" y="24.5" fill="currentColor" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.04em">reddit</text>
+              </svg>
+            </div>
+
+            <!-- Albertsons -->
+            <div class="logo-cell">
+              <!-- Official logo file still pending: drop it in assets/logos/ -->
+              <span class="brand-name">Albertsons Media Collective</span>
+            </div>
+
+            <!-- GitLab -->
+            <div class="logo-cell">
+              <svg class="brand-logo" role="img" aria-label="GitLab" viewBox="0 0 512 111" fill="currentColor" style="--k:0.95"><path d="M206.738 41.7h16.828c-2.805-17.861-18.304-30.334-38.454-30.334s-41.7 17.492-41.7 46.867s17.05 46.72 42.217 46.72c25.168 0 38.675-14.467 38.675-38.011V56.019h-36.977v12.916h20.96c-.295 12.99-8.93 21.182-22.658 21.182s-25.684-11.44-25.684-32.032s10.627-31.884 25.315-31.884s18.452 5.904 21.404 15.5zm28.71 61.997h16.09v-68.27h-16.09zm8.045-79.12c5.093 0 9.3-3.912 9.3-8.71c0-4.796-4.207-8.782-9.3-8.782c-5.092 0-9.373 3.912-9.373 8.783s4.207 8.71 9.373 8.71m56.241 10.849h-13.507V19.042h-16.09v16.385h-9.668V47.9h9.668v38.01c0 12.842 9.226 19.19 21.33 18.82c4.576-.147 7.75-1.033 9.448-1.623l-2.731-12.62c-.886.22-2.731.59-4.724.59c-4.06 0-7.307-1.403-7.307-7.898v-35.28h13.507V35.428zm12.473 68.27h56.609V89.896h-40.077V12.62h-16.532zm87.46 1.403c10.702 0 17.123-5.02 20.076-10.776h.516v9.373h15.5V58.011c0-18.082-14.688-23.47-27.752-23.47s-25.389 6.421-28.932 18.82l15.057 2.14c1.624-4.649 6.126-8.634 14.023-8.634s11.588 3.837 11.588 10.554v.295c0 4.65-4.872 4.871-16.902 6.126c-13.285 1.402-25.906 5.388-25.906 20.74s9.816 20.518 22.88 20.518zm5.24-11.883c-6.716 0-11.513-3.1-11.513-9.004c0-5.905 5.388-8.783 12.62-9.817c4.208-.59 12.695-1.623 14.762-3.321v8.045c0 7.602-6.126 14.023-15.868 14.023zm42.661 10.48h15.794V92.922h.96c2.509 4.945 7.823 11.956 19.558 11.956S512 92.11 512 69.598c0-22.51-12.4-35.13-28.194-35.13s-17.049 7.232-19.558 12.177h-.665V12.547h-16.09v91.077h.075zm15.794-34.172c0-13.285 5.683-21.847 16.09-21.847s16.237 9.152 16.237 21.847s-5.61 22.142-16.237 22.142c-10.628 0-16.09-8.93-16.09-22.142"/><path d="m113.077 43.84l-.147-.442L97.283 2.583c-.296-.812-.886-1.476-1.624-1.919A4.64 4.64 0 0 0 93.223 0c-.885 0-1.697.369-2.361.886a3.9 3.9 0 0 0-1.403 2.14L78.905 35.353H36.17L25.617 3.026c-.222-.812-.738-1.55-1.402-2.14C23.55.369 22.738 0 21.853 0c-.886 0-1.698.148-2.436.664c-.738.443-1.328 1.107-1.624 1.92L2.146 43.397L2 43.841c-4.65 12.104-.664 25.758 9.668 33.582h.148c0 .074 23.84 17.935 23.84 17.935l11.808 8.93l7.16 5.388a4.76 4.76 0 0 0 5.83 0l7.16-5.388l11.809-8.93l23.987-17.935a29.016 29.016 0 0 0 9.594-33.582z"/><path d="m113.077 43.84l-.147-.442c-7.75 1.624-14.91 4.871-21.035 9.447c-.074 0-18.6 14.097-34.394 25.98a8326 8326 0 0 0 21.847 16.533l23.987-17.935a29.016 29.016 0 0 0 9.595-33.582z"/><path d="m35.58 95.358l11.81 8.93l7.159 5.388a4.76 4.76 0 0 0 5.83 0l7.16-5.388l11.809-8.93S69.163 87.682 57.5 78.825c-11.735 8.857-21.92 16.533-21.92 16.533"/><path d="M23.107 52.845c-6.125-4.576-13.285-7.897-21.034-9.447l-.148.443c-4.65 12.104-.664 25.758 9.669 33.582h.147c0 .074 23.84 17.935 23.84 17.935s10.185-7.676 21.92-16.533c-15.72-11.883-34.246-25.906-34.394-25.98"/></svg>
+            </div>
+
+            <!-- Adidas -->
+            <div class="logo-cell">
+              <svg class="brand-logo" role="img" aria-label="Adidas" viewBox="0 4.465 24 15.07" fill="currentColor" style="--k:1.3"><path d="m24 19.535l-8.697-15.07l-4.659 2.687l7.145 12.383Zm-8.287 0L9.969 9.59L5.31 12.277l4.192 7.258ZM4.658 14.723l2.776 4.812H1.223L0 17.41Z"/></svg>
+            </div>
+
+            <!-- Mastercard -->
+            <div class="logo-cell">
+              <svg class="brand-logo" role="img" aria-label="Mastercard" viewBox="0 4.584 24 14.832" fill="currentColor" style="--k:1.35"><path d="M11.343 18.031q.088.074.181.146a7.4 7.4 0 0 1-4.107 1.238a7.416 7.416 0 1 1 4.104-13.593c-.06.051-.12.098-.165.15A7.96 7.96 0 0 0 8.595 12a8 8 0 0 0 2.748 6.031m5.241-13.447c-1.52 0-2.931.456-4.105 1.238c.06.051.12.098.165.15A7.96 7.96 0 0 1 15.405 12a8 8 0 0 1-2.748 6.031q-.088.074-.181.146a7.4 7.4 0 0 0 4.107 1.238A7.414 7.414 0 0 0 24 12a7.417 7.417 0 0 0-7.416-7.416M12 6.174q-.144.111-.28.231A7.4 7.4 0 0 0 9.169 12A7.39 7.39 0 0 0 12 17.827q.144-.112.28-.232A7.4 7.4 0 0 0 14.831 12A7.39 7.39 0 0 0 12 6.174"/></svg>
+            </div>
+
+            <!-- Würth -->
+            <div class="logo-cell">
+              <!-- Official logo file still pending: drop it in assets/logos/ -->
+              <span class="brand-name">Würth</span>
+            </div>
+
+            <!-- Cirque du Soleil -->
+            <div class="logo-cell">
+              <!-- Official logo file still pending: drop it in assets/logos/ -->
+              <span class="brand-name">Cirque du Soleil</span>
+            </div>
+
+            <!-- Fuerza Bruta -->
+            <div class="logo-cell">
+              <!-- Official logo file still pending: drop it in assets/logos/ -->
+              <span class="brand-name">Fuerza Bruta</span>
+            </div>
+
+            <!-- Bright Moments -->
+            <div class="logo-cell">
+              <!-- Official logo file still pending: drop it in assets/logos/ -->
+              <span class="brand-name">Bright Moments</span>
+            </div>
+          </div>
+
+          <p class="logo-footnote mono">Across Tide Field Studio commissions &amp; Superside Immersive leadership.</p>
+        </div>
+      </section>
+
+      <!-- 04 · SHOWREEL -->
+      <section class="slide slide--center" data-title="Showreel">
+        <div class="slide__content">
+          <div class="case-bar" style="margin-bottom:1rem;">
+            <div>
+              <p class="kicker mono" style="margin:0;">Studio Showreel · 02:29</p>
+              <h2 class="case-bar__title">Selected Spatial Works</h2>
+            </div>
+            <div class="case-bar__controls">
+              <button class="pill pill--white" type="button" data-toggle-sound="reel-video">Sound On</button>
+              <button class="pill" type="button" data-toggle-play="reel-video">Pause</button>
+            </div>
+          </div>
+          <div class="reel-stage">
+            <video id="reel-video" data-slide-video muted loop playsinline controls preload="none" poster="../assets/videos/posters/reel-clean.jpg">
+              <source src="../assets/videos/comp/reel.mp4" type="video/mp4" />
+              <source src="../assets/videos/comp/reelold.webm" type="video/webm" />
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · WHAT WE BUILD -->
+      <section class="slide slide--center slide--dark-veil slide--deep-veil" data-title="Capabilities">
+        <div class="slide__bg">
+          <img loading="lazy" src="../assets/portfolio/particles-study.webp" alt="Real-time monochrome particle system study" />
+        </div>
+        <div class="slide__content">
+          <p class="kicker mono">Capabilities</p>
+          <h2 class="headline">One studio. Concept to commissioning.</h2>
+          <div class="pillars">
+            <article class="pillar">
+              <h3 class="pillar__title">Spatial Direction</h3>
+              <p class="pillar__line">The concept, look and rhythm of the space.</p>
+              <p class="pillar__tech mono">Choreography · Architecture · Light · Audio</p>
+            </article>
+            <article class="pillar">
+              <h3 class="pillar__title">Real-Time Systems</h3>
+              <p class="pillar__line">Visuals, light and sound that respond live to people.</p>
+              <p class="pillar__tech mono">GPU shaders · LiDAR · DMX &amp; lasers · WebAR · VR</p>
+            </article>
+            <article class="pillar">
+              <h3 class="pillar__title">Turnkey Delivery</h3>
+              <p class="pillar__line">Simulated in 3D first, then built, installed and run on site.</p>
+              <p class="pillar__tech mono">3D digital twin · Fabrication · Live operation</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · CASE 01 — ALBERTSONS MEDIA COLLECTIVE (SUPERSIDE) -->
+      <section class="slide" data-title="Albertsons Pavilion">
+        <div class="split-bg split-bg--venice">
+          <div class="split-bg__pane">
+            <video id="albertsons-video" data-slide-video muted loop playsinline preload="none" poster="../assets/videos/posters/albertsons-pavilion.jpg">
+              <source src="../assets/videos/comp/albertsons-pavilion.mp4" type="video/mp4" />
+            </video>
+            <span class="pane-tag">20&prime;&times;40&prime; Built Pavilion</span>
+          </div>
+          <div class="split-bg__stack">
+            <div class="split-bg__pane">
+              <img loading="lazy" src="../assets/portfolio/albertsons-blueprint.webp" style="object-position:50% 62%;" alt="Albertsons pavilion architectural sketch transitioning to built Miami reality" />
+              <span class="pane-tag">Sketch to Reality</span>
+            </div>
+            <div class="split-bg__pane">
+              <img loading="lazy" src="../assets/portfolio/albertsons-receipt.webp" style="object-position:50% 45%;" alt="Albertsons giant AR receipt installation and product shelves on site" />
+              <span class="pane-tag" style="top:1rem;">Mirror · AR Bus Stop · AR Receipt</span>
+            </div>
+          </div>
+        </div>
+        <div class="slide__content">
+          <div class="case-bar">
+            <div>
+              <p class="kicker mono" style="margin:0;">Case 01 · POSSIBLE Miami · Superside Immersive</p>
+              <h2 class="case-bar__title">Albertsons Media Collective</h2>
+              <p class="case-bar__line">20&prime;&times;40&prime; outdoor pavilion with three live interactive &amp; AR activations.</p>
+            </div>
+            <div class="case-bar__controls">
+              <button class="pill" type="button" data-toggle-play="albertsons-video">Pause</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 · CASE 02 — REDDIT MAGIC MIRROR (SUPERSIDE) -->
+      <section class="slide slide--bright-footage" data-title="Reddit Magic Mirror">
+        <div class="slide__bg">
+          <video id="reddit-video" data-slide-video muted loop playsinline preload="none" poster="../assets/videos/posters/reddit-mirror.jpg">
+            <source src="../assets/videos/comp/reddit-mirror.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="slide__content">
+          <div class="case-bar">
+            <div>
+              <p class="kicker mono" style="margin:0;">Case 02 · Miami · OMR · Cannes · Superside Immersive</p>
+              <h2 class="case-bar__title">Reddit Magic Mirror</h2>
+              <p class="case-bar__line">Motion-tracked Snoovatar mirror deployed across global summits.</p>
+            </div>
+            <div class="case-bar__controls">
+              <button class="pill pill--white" type="button" data-toggle-sound="reddit-video">Sound On</button>
+              <button class="pill" type="button" data-toggle-play="reddit-video">Pause</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08 · CASE 03 — BRIGHT MOMENTS VENICE -->
+      <section class="slide" data-title="Bright Moments Venice">
+        <div class="split-bg split-bg--venice">
+          <div class="split-bg__pane">
+            <img loading="lazy" src="../assets/portfolio/bm-venezia.webp" style="object-position:50% 82%;" alt="Bright Moments Venice monolithic installation inside Renaissance church" />
+            <span class="pane-tag">Built Reality · Venice Basilica</span>
+          </div>
+          <div class="split-bg__stack">
+            <div class="split-bg__pane">
+              <img loading="lazy" src="../assets/portfolio/bm-venezia-slide-14-right.webp" alt="Physical water basin with refractive light caustics" />
+              <span class="pane-tag">Physical Water Optics</span>
+            </div>
+            <div class="split-bg__pane">
+              <video data-slide-video muted loop playsinline preload="none" poster="../assets/videos/posters/AI.jpg">
+                <source src="../assets/videos/comp/AI.webm" type="video/webm" />
+              </video>
+              <span class="pane-tag" style="top:1rem;">Site-Specific Triptych</span>
+            </div>
+          </div>
+        </div>
+        <div class="slide__content">
+          <div class="case-bar">
+            <div>
+              <p class="kicker mono" style="margin:0;">Case 03 · Venice · London · Paris · Buenos Aires</p>
+              <h2 class="case-bar__title">Bright Moments</h2>
+              <p class="case-bar__line">Real-time fluid, physical water &amp; calibrated light in a Renaissance church.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09 · CASE 04 — BOSQUE & CALIBRATION -->
+      <section class="slide" data-title="Bosque / Tecnópolis">
+        <div class="slide__bg">
+          <video id="bosque-video" data-slide-video muted loop playsinline preload="none" poster="../assets/videos/posters/BOSQUE.jpg">
+            <source src="../assets/videos/comp/bosque.mp4" type="video/mp4" />
+            <source src="../assets/videos/comp/BOSQUE.webm" type="video/webm" />
+          </video>
+        </div>
+        <figure class="inset-thumb">
+          <img loading="lazy" src="../assets/portfolio/verano-tecnopolis.webp" alt="512x512 architectural LED cube calibration" />
+          <span>Cube Calibration</span>
+        </figure>
+        <div class="slide__content">
+          <div class="case-bar">
+            <div>
+              <p class="kicker mono" style="margin:0;">Case 04 · Verano Tecnópolis</p>
+              <h2 class="case-bar__title">Bosque &amp; Spatial Cubes</h2>
+              <p class="case-bar__line">Holographic light cubes with depth-tracked interaction and synchronized lighting.</p>
+            </div>
+            <div class="case-bar__controls">
+              <button class="pill pill--white" type="button" data-toggle-sound="bosque-video">Sound On</button>
+              <button class="pill" type="button" data-toggle-play="bosque-video">Pause</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10 · CASE 05 — ADIDAS NMD & INTERACTIVE PORTAL -->
+      <section class="slide" data-title="Reactive LED Walls">
+        <div class="split-bg">
+          <div class="split-bg__pane">
+            <video id="adidas-video" data-slide-video muted loop playsinline preload="none" poster="../assets/videos/posters/adidas-wall.jpg">
+              <source src="../assets/videos/comp/adidas-nmd.mp4" type="video/mp4" />
+            </video>
+            <span class="pane-tag">Adidas NMD · Reactive Wall</span>
+          </div>
+          <div class="split-bg__pane">
+            <video data-slide-video muted loop playsinline preload="none" poster="../assets/videos/posters/portal.jpg">
+              <source src="../assets/videos/comp/portal.webm" type="video/webm" />
+            </video>
+            <span class="pane-tag">Mastercard Priceless · LED Corridor</span>
+          </div>
+        </div>
+        <div class="slide__content">
+          <div class="case-bar">
+            <div>
+              <p class="kicker mono" style="margin:0;">Case 05 · Brand Thresholds &amp; Retail Architecture</p>
+              <h2 class="case-bar__title">Real-Time Reactive LED</h2>
+              <p class="case-bar__line">LED walls that react to every passer-by—depth tracking and real-time fluids, built for continuous daily traffic.</p>
+            </div>
+            <div class="case-bar__controls">
+              <button class="pill pill--white" type="button" data-toggle-sound="adidas-video">Sound On</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11 · CASE 06 — ENTERPRISE VR, KIOSKS & TELEMETRY -->
+      <section class="slide" data-title="Enterprise VR &amp; Telemetry">
+        <div class="quad-bg">
+          <div class="quad-tile">
+            <video data-slide-video muted loop playsinline preload="none" poster="../assets/videos/posters/wurth-vr.jpg">
+              <source src="../assets/videos/comp/wurth-vr.mp4" type="video/mp4" />
+            </video>
+            <div class="quad-tile__label">
+              <h3 class="quad-tile__title">Würth E-Quip VR</h3>
+              <p class="quad-tile__sub">VR on Meta Quest 3 · NASCAR Würth 400 · Superside</p>
+            </div>
+          </div>
+          <div class="quad-tile">
+            <video data-slide-video muted loop playsinline preload="none" poster="../assets/videos/posters/avasure-kiosk.jpg">
+              <source src="../assets/videos/comp/avasure-kiosk.mp4" type="video/mp4" />
+            </video>
+            <div class="quad-tile__label">
+              <h3 class="quad-tile__title">AvaSure Smart Room Builder</h3>
+              <p class="quad-tile__sub">Offline 3D Kiosk · Superside</p>
+              <p class="quad-tile__stat">41 builds → 11 hospital leads</p>
+            </div>
+          </div>
+          <div class="quad-tile">
+            <img loading="lazy" src="../assets/portfolio/yacyreta.webp" alt="Interactive topographic telemetry table" />
+            <div class="quad-tile__label">
+              <h3 class="quad-tile__title">Yacyretá Briefing Table</h3>
+              <p class="quad-tile__sub">Touch-Reactive Projection Table · Live Infrastructure Data</p>
+            </div>
+          </div>
+          <div class="quad-tile">
+            <video data-slide-video muted loop playsinline preload="none" poster="../assets/videos/posters/water.jpg">
+              <source src="../assets/videos/comp/water.webm" type="video/webm" />
+            </video>
+            <div class="quad-tile__label">
+              <h3 class="quad-tile__title">Agua · Physical Optics</h3>
+              <p class="quad-tile__sub">Refractive Glass Column &amp; Laser Caustics</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 13 · 3D DIGITAL TWIN WORKFLOW -->
+      <section class="slide slide--twin" data-title="3D Digital Twin">
+        <div class="split-bg">
+          <div class="split-bg__pane">
+            <img loading="lazy" src="../assets/portfolio/bm-venezia-slide-15-3.webp" alt="3D LiDAR venue scan in Blender" />
+            <span class="pane-tag">3D Venue Scan &amp; Sightlines</span>
+          </div>
+          <div class="split-bg__pane">
+            <img loading="lazy" src="../assets/portfolio/digital-twin.webp" style="object-position:88% 35%;" alt="Real-time 3D DMX and fluid simulation digital twin" />
+            <span class="pane-tag">Light &amp; Visuals Simulated in Real Time</span>
+          </div>
+        </div>
+        <div class="slide__content">
+          <p class="kicker mono" style="margin:0;">Engineering Rigor</p>
+          <h2 class="case-bar__title">Simulated in 3D before anything is built.</h2>
+          <div class="steps-strip">
+            <div class="step-item">
+              <span class="mono">01 · 2–3 Wks</span>
+              <strong>Spatial Concept</strong>
+            </div>
+            <div class="step-item">
+              <span class="mono">02 · 3–4 Wks</span>
+              <strong>3D Digital Twin</strong>
+            </div>
+            <div class="step-item">
+              <span class="mono">03 · 4–8 Wks</span>
+              <strong>Real-Time Build</strong>
+            </div>
+            <div class="step-item">
+              <span class="mono">04 · 2–3 Wks</span>
+              <strong>On-Site Install &amp; Operation</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 14 · STUDIO & TEAM -->
+      <section class="slide slide--center" data-title="Studio &amp; Team">
+        <div class="slide__content">
+          <p class="kicker mono">Boutique Core · Global Delivery</p>
+          <h2 class="headline">15+ years across Europe, US, Asia &amp; LatAm.</h2>
+          <div class="team-grid">
+            <div class="team-card">
+              <p class="team-card__role mono">Co-Founder · Creative Tech</p>
+              <h3 class="team-card__name">Manuel Palenque</h3>
+              <p class="team-card__bio">Lead Immersive Creative Technologist, Superside. Ex-Technical Video Director, Fuerza Bruta.</p>
+            </div>
+            <div class="team-card">
+              <p class="team-card__role mono">Co-Founder · Realization</p>
+              <h3 class="team-card__name">Guido Poloni</h3>
+              <p class="team-card__bio">Spatial fabrication, technical production &amp; on-site commissioning.</p>
+            </div>
+            <div class="team-card">
+              <p class="team-card__role mono">Extended Network</p>
+              <h3 class="team-card__name">Spatial Engineering</h3>
+              <p class="team-card__bio">A/V automation · 3D / Unreal / Unity · Electronics &amp; rigging.</p>
+            </div>
+          </div>
+          <div class="footprint-strip">
+            <div class="footprint-cell">
+              <span class="mono">Europe</span>
+              <strong>Venice · Berlin · London · Paris</strong>
+            </div>
+            <div class="footprint-cell">
+              <span class="mono">United States</span>
+              <strong>Miami · Texas · New York</strong>
+            </div>
+            <div class="footprint-cell">
+              <span class="mono">Asia</span>
+              <strong>Tokyo · SuperDeluxe</strong>
+            </div>
+            <div class="footprint-cell">
+              <span class="mono">HQ &amp; Lab</span>
+              <strong>Buenos Aires · Global Ops</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15 · CONTACT -->
+      <section class="slide slide--center slide--dark-veil" data-title="Contact">
+        <div class="slide__bg">
+          <img loading="lazy" src="../assets/portfolio/colapso-monolith.webp" alt="Luminous vertical data monolith and floor light grid" />
+        </div>
+        <div class="slide__content">
+          <p class="kicker mono">Contact</p>
+          <h2 class="display">Let&apos;s talk.</h2>
+          <p class="subline">Immersive showrooms, installations &amp; live experiences—worldwide.</p>
+          <div class="cta-row">
+            <a class="pill pill--white" href="mailto:info@tidefieldstudio.com?subject=Project%20Inquiry%20%E2%80%94%20Tide%20Field%20Studio">info@tidefieldstudio.com ↗</a>
+            <button class="pill" type="button" id="copy-email">Copy Email</button>
+            <a class="pill" href="../">tidefieldstudio.com ↗</a>
+            <a class="pill" href="https://mpalenque.github.io/" target="_blank" rel="noopener">Manuel Palenque ↗</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="hud-bottom">
+      <div class="deck-counter mono">
+        <strong><span id="slide-num">01</span> / <span id="slide-total">14</span></strong>
+        <span id="slide-label">Cover</span>
+      </div>
+      <div class="deck-nav">
+        <button class="nav-arrow" type="button" id="prev-btn" aria-label="Previous slide">←</button>
+        <button class="nav-arrow" type="button" id="next-btn" aria-label="Next slide">→</button>
+      </div>
+    </footer>
+    <div class="deck-progress" aria-hidden="true"><div class="deck-progress__fill" id="progress-fill"></div></div>
+
+    <!-- Native Modal <dialog> Slide Overview -->
+    <dialog class="overview-dialog" id="overview-dialog" closedby="any" aria-labelledby="overview-title">
+      <div class="overview-head">
+        <h1 class="mono" id="overview-title">Deck Overview · 14 Slides</h1>
+        <form method="dialog" style="margin:0;">
+          <button class="hud-btn" type="submit" autofocus>Close</button>
+        </form>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+    </dialog>
+
+    <script>
+      (function () {
+        const slides = Array.from(document.querySelectorAll(".slide"));
+        const total = slides.length;
+        const numEl = document.getElementById("slide-num");
+        const totalEl = document.getElementById("slide-total");
+        const labelEl = document.getElementById("slide-label");
+        const fillEl = document.getElementById("progress-fill");
+        const prevBtn = document.getElementById("prev-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const overviewBtn = document.getElementById("overview-btn");
+        const overviewDialog = document.getElementById("overview-dialog");
+        const overviewGrid = document.getElementById("overview-grid");
+        const fullscreenBtn = document.getElementById("fullscreen-btn");
+        const printBtn = document.getElementById("print-btn");
+        const copyEmailBtn = document.getElementById("copy-email");
+        const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        let index = 0;
+        const pad = (n) => String(n).padStart(2, "0");
+        totalEl.textContent = pad(total);
+
+        function manageVideos(activeIdx) {
+          slides.forEach((slide, i) => {
+            const vids = slide.querySelectorAll("video[data-slide-video]");
+            vids.forEach((v) => {
+              if (i === activeIdx) {
+                if (!prefersReducedMotion && v.dataset.userPaused !== "true") {
+                  const p = v.play();
+                  if (p) p.catch(() => {});
+                }
+              } else {
+                v.pause();
+                v.muted = true;
+              }
+            });
+          });
+          document.querySelectorAll("[data-toggle-sound]").forEach((btn) => {
+            const target = document.getElementById(btn.dataset.toggleSound);
+            if (target) btn.textContent = target.muted ? "Sound On" : "Mute";
+          });
+        }
+
+        function goTo(nextIdx) {
+          const clamped = Math.max(0, Math.min(total - 1, nextIdx));
+          index = clamped;
+          slides.forEach((s, i) => s.classList.toggle("is-active", i === index));
+          numEl.textContent = pad(index + 1);
+          labelEl.textContent = slides[index].dataset.title || "";
+          fillEl.style.width = ((index + 1) / total) * 100 + "%";
+          prevBtn.disabled = index === 0;
+          nextBtn.disabled = index === total - 1;
+          if (history.replaceState) history.replaceState(null, "", "#slide-" + pad(index + 1));
+          manageVideos(index);
+          overviewGrid.querySelectorAll(".overview-card").forEach((c, i) => {
+            c.classList.toggle("is-current", i === index);
+          });
+        }
+
+        slides.forEach((s, i) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "overview-card";
+          card.innerHTML = `<span class="mono">${pad(i + 1)} / ${pad(total)}</span><strong>${s.dataset.title || "Slide"}</strong>`;
+          card.addEventListener("click", () => {
+            overviewDialog.close();
+            goTo(i);
+          });
+          overviewGrid.appendChild(card);
+        });
+
+        prevBtn.addEventListener("click", () => goTo(index - 1));
+        nextBtn.addEventListener("click", () => goTo(index + 1));
+        document.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => goTo(index + 1)));
+        document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => goTo(Number(b.dataset.goto))));
+
+        document.querySelectorAll("[data-toggle-sound]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const v = document.getElementById(btn.dataset.toggleSound);
+            if (!v) return;
+            v.muted = !v.muted;
+            if (!v.muted) {
+              v.volume = 0.85;
+              const p = v.play();
+              if (p) p.catch(() => {});
+            }
+            btn.textContent = v.muted ? "Sound On" : "Mute";
+          });
+        });
+        document.querySelectorAll("[data-toggle-play]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const v = document.getElementById(btn.dataset.togglePlay);
+            if (!v) return;
+            if (v.paused) {
+              v.dataset.userPaused = "false";
+              v.play().catch(() => {});
+              btn.textContent = "Pause";
+            } else {
+              v.dataset.userPaused = "true";
+              v.pause();
+              btn.textContent = "Play";
+            }
+          });
+        });
+
+        overviewBtn.addEventListener("click", () => overviewDialog.showModal());
+        overviewDialog.addEventListener("close", () => { overviewDialog.returnValue = ""; });
+
+        if (!("closedBy" in HTMLDialogElement.prototype)) {
+          const outside = (e) => {
+            const r = overviewDialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          let downOut = false;
+          overviewDialog.addEventListener("pointerdown", (e) => { downOut = outside(e); });
+          overviewDialog.addEventListener("pointerup", (e) => { if (downOut && outside(e)) overviewDialog.close(); });
+        }
+
+        if (fullscreenBtn) {
+          fullscreenBtn.addEventListener("click", () => {
+            if (!document.fullscreenElement) {
+              document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+              document.exitFullscreen().catch(() => {});
+            }
+          });
+        }
+        if (printBtn) printBtn.addEventListener("click", () => window.print());
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener("click", () => {
+            navigator.clipboard?.writeText("info@tidefieldstudio.com").then(() => {
+              copyEmailBtn.textContent = "Copied!";
+              setTimeout(() => { copyEmailBtn.textContent = "Copy Email"; }, 1800);
+            });
+          });
+        }
+
+        document.addEventListener("keydown", (e) => {
+          if (overviewDialog.open) return;
+          if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+            if (e.target.tagName === "BUTTON" && e.key === " ") return;
+            e.preventDefault();
+            goTo(index + 1);
+          } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+            e.preventDefault();
+            goTo(index - 1);
+          } else if (e.key === "Home") {
+            goTo(0);
+          } else if (e.key === "End") {
+            goTo(total - 1);
+          } else if (e.key.toLowerCase() === "g") {
+            overviewDialog.showModal();
+          } else if (e.key.toLowerCase() === "f") {
+            fullscreenBtn?.click();
+          }
+        });
+
+        let wheelLock = false;
+        window.addEventListener("wheel", (e) => {
+          if (overviewDialog.open || wheelLock || Math.abs(e.deltaY) < 28) return;
+          wheelLock = true;
+          goTo(index + (e.deltaY > 0 ? 1 : -1));
+          setTimeout(() => { wheelLock = false; }, 520);
+        }, { passive: true });
+
+        let touchX = 0;
+        window.addEventListener("touchstart", (e) => {
+          if (e.touches[0]) touchX = e.touches[0].clientX;
+        }, { passive: true });
+        window.addEventListener("touchend", (e) => {
+          if (!e.changedTouches[0] || overviewDialog.open) return;
+          const dx = e.changedTouches[0].clientX - touchX;
+          if (Math.abs(dx) > 48) goTo(index + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+
+        const m = location.hash.match(/^#slide-(\d+)$/);
+        goTo(m ? Number(m[1]) - 1 : 0);
+      })();
+    </script>
+  </body>
+</html>
